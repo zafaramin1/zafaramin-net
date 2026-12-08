@@ -202,6 +202,7 @@ html,body,#book,.leaf,button{touch-action:manipulation}
   <div id="book"></div>
   <div id="bar"><button id="prev" aria-label="Previous page">&#8249;</button><div id="prog"><i></i></div><span id="lab"></span><button id="next" aria-label="Next page">&#8250;</button></div>
 </div>
+<audio id="bookMusic" src="music.mp3" preload="auto" loop playsinline></audio>
 <button id="mus">&#9834; Music: on</button>
 <script>
 const AR={1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:1};
@@ -261,58 +262,22 @@ window.BOOK={cover,pages,end,music:{style:'light',tempo:1,order:['jingle'],songs
 const B=window.BOOK,book=document.getElementById('book'),$=id=>document.getElementById(id);
 const max=B.pages.length+(B.bridge?2:1);let cur=0,single=null,leaves=[];
 
-/* ---------- music (all tunes are public-domain carols, synthesised live) ---------- */
+/* ---------- music: this book's own original instrumental track (music.mp3), looping at low volume ----------
+   Made for this book (owner, 2026-12-08: every book its own soundtrack). It plays at once where the browser
+   allows it, otherwise from the reader's first tap. The on/off choice is remembered per visitor. */
 const Au=(()=>{
-  const S=B.music,ROOT={C:48,D:50,E:52,F:53,G:55,A:57,B:59};
-  let ctx,master,nb,on=false,started=false,songs,si=0,qi=0,t0=0;
-  const f=m=>440*Math.pow(2,(m-69)/12);
-  function tone(t,fr,type,vol,dec){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=fr;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dec);
-    o.connect(g);g.connect(master);o.start(t);o.stop(t+dec+.05)}
-  function noise(t,vol,dec,hpf){const s=ctx.createBufferSource(),g=ctx.createGain(),fl=ctx.createBiquadFilter();s.buffer=nb;
-    fl.type='highpass';fl.frequency.value=hpf;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dec);
-    s.connect(fl);fl.connect(g);g.connect(master);s.start(t);s.stop(t+dec+.05)}
-  const swing=S.style==='swing',toy=S.style==='toy',light=S.style==='light';
-  function compile(s){const ev=[],spb=60/(s.bpm*(S.tempo||1));let b=0;
-    const T=x=>{if(swing&&Math.abs(x%1-.5)<.01)x+=1/6;if(toy&&Math.abs(x%1-.5)<.01)x+=.06;return x*spb};
-    s.mel.forEach(n=>{if(n[0]){ev.push([T(b),'m',n[0]+(s.tr||0),n[1]*spb]);if(toy&&n[1]>=2){ev.push([T(b+1),'e',n[0]]);if(n[1]>=3)ev.push([T(b+2),'e',n[0]]);if(n[1]>=4)ev.push([T(b+3),'e',n[0]])}}b+=n[1]});
-    const bars=Math.round(b/s.bar);
-    for(let i=0;i<bars;i++){const name=s.chords[i%s.chords.length];if(name==='-')continue;
-      const r=ROOT[name[0]],th=r+(name[1]==='m'?3:4),b0=i*s.bar;
-      if(swing){[r,th,r+7,r+9].forEach((n,k)=>ev.push([T(b0+k),'b',n]));
-        [0,1,1.5,2,3,3.5].forEach(k=>ev.push([T(b0+k),'h',k%1?.025:.045]));
-        [r+12,th+12,r+19].forEach(n=>ev.push([T(b0+1.5),'p',n]))}
-      else if(light){ev.push([T(b0),'b',r]);const ar=s.bar===3?[r+12,th+12,r+19]:[r+12,r+19,th+12,r+19];ar.forEach((n,k)=>ev.push([T(b0+k),'p',n]));if(s.bells)for(let k=0;k<s.bar;k++){ev.push([T(b0+k),'h',.014]);ev.push([T(b0+k+.5),'h',.006])}}
-      else if(toy){ev.push([T(b0),'b',r]);if(s.bar===4)ev.push([T(b0+2),'b',r-5]);for(let k=0;k<s.bar;k++){const at=s.bar===4?k+.5:k;if(s.bar===4||k>0){ev.push([T(b0+at),'p',th+12]);ev.push([T(b0+at),'p',r+19])}ev.push([T(b0+k),'h',.03]);ev.push([T(b0+k+.5),'h',.014])}}
-      else{ev.push([T(b0),'b',r]);for(let k=1;k<s.bar;k++){ev.push([T(b0+k),'p',th+12]);ev.push([T(b0+k),'p',r+19])}
-        for(let k=0;k<s.bar;k++)ev.push([T(b0+k),'h',.02])}}
-    ev.sort((a,c)=>a[0]-c[0]);return{ev,len:bars*s.bar*spb}}
-  function play(e,t){const k=e[1],m=e[2];
-    if(light){if(k==='m'){const d=Math.min(2.8,Math.max(.7,(e[3]||.5)*1.7)),v=m>76?1-(m-76)*.045:1;tone(t,f(m),'sine',.17*v,d);tone(t,f(m),'triangle',.045*v,d*.6);tone(t,f(m)*2,'sine',.026*v,.35)}
-      else if(k==='b')tone(t,f(m),'sine',.1,1);else if(k==='p')tone(t,f(m),'sine',.042,.9);else if(k==='h')noise(t,m,.05,7500);return}
-    if(k==='m'&&toy){const d=Math.min(2.4,Math.max(.5,(e[3]||.4)*1.5));const v=m>76?1-(m-76)*.04:1;tone(t,f(m),'triangle',.14*v,d);tone(t,f(m),'sine',.1*v,d);tone(t,f(m)*2,'sine',.028*v,Math.min(d,.3))}
-    else if(k==='g')tone(t,f(m),'triangle',.09,.08);
-    else if(k==='e')tone(t,f(m>71?m:m+12),'sine',.04,.5);
-    else if(k==='m'){if(swing){tone(t,f(m),'sine',.2,1);tone(t,f(m)*4,'sine',.035,.22)}else{tone(t,f(m),'sine',.2,1.3);tone(t,f(m)*2,'sine',.06,.6);tone(t,f(m)*3,'sine',.04,.3)}}
-    else if(k==='b')tone(t,f(m),'triangle',swing?.2:.16,toy?.34:.42);
-    else if(k==='p')tone(t,f(m),'triangle',toy?.045:.035,toy?.22:.5);
-    else noise(t,m,swing?.05:toy?.06:.09,swing?7000:toy?5000:6000)}
-  function tick(){if(!on)return;const now=ctx.currentTime;for(let g=0;g<600;g++){const c=songs[si];
-    if(qi>=c.ev.length){t0+=c.len;si=(si+1)%songs.length;qi=0;continue}
-    const e=c.ev[qi];let t=t0+e[0];if(t>now+1)break;if(t<now+.02){t0+=now+.06-t;t=now+.06}play(e,t);qi++}}
-  function init(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{const s=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');s.loop=true;s.volume=0.01;s.setAttribute('playsinline','');s.play().catch(()=>{})}catch(e){}/* iPhone on silent: play as media, not as a ringer sound (owner, 2026-12-05) */ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0;if(toy||light){const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.Q.value=.5;master.connect(lp);lp.connect(ctx.destination)}else master.connect(ctx.destination);
-    nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-    songs=S.order.map(k=>compile(S.songs[k]));t0=ctx.currentTime+.25;setInterval(tick,110)}
-  function set(v){if(v&&!ctx)init();on=v;started=true;if(!ctx)return;
-    if(v){ctx.resume();master.gain.setTargetAtTime(.6,ctx.currentTime,.15)}else{master.gain.setTargetAtTime(0,ctx.currentTime,.08);setTimeout(()=>{if(!on)ctx.suspend()},400)}
-    $('mus').textContent=v?'♪ Music: on':'♪ Music: off'}
-  document.addEventListener('visibilitychange',()=>{if(ctx&&on)document.hidden?ctx.suspend():ctx.resume()});
-  return{first(){if(!started)set(true)},toggle(){set(!on)},
-    flip(){if(!on||!ctx)return;const t=ctx.currentTime;noise(t,.07,.22,1400);if(S.style==='box'||toy||light)tone(t+.05,f((toy||light?76:88)+Math.floor(Math.random()*5)*2),'sine',toy||light?.06:.1,.6)},
-    /* music is ON from the start: it plays at once where the browser allows it, otherwise from the reader's very first tap, click or key */
-    auto(){if(started||ctx)return;try{init()}catch(e){return}on=true;master.gain.value=.6;$('mus').textContent='♪ Music: on';
-      const wake=()=>{if(on&&ctx.state!=='running')ctx.resume()};try{const p=ctx.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}
-      ['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,wake,true))}}
+  const el=$('bookMusic'),KEY='bookMusic';let on=true,started=false;
+  try{if(localStorage.getItem(KEY)==='off')on=false}catch(e){}
+  el.volume=.35;
+  function label(){$('mus').textContent=on?'♪ Music: on':'♪ Music: off'}
+  function save(){try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}}
+  function play(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}/* iPhone on silent: play as media */
+    try{const p=el.play();if(p&&p.catch)p.catch(()=>{started=false})}catch(e){}}
+  function set(v){on=v;started=true;save();label();if(v)play();else el.pause()}
+  document.addEventListener('visibilitychange',()=>{if(!started||!on)return;if(document.hidden)el.pause();else play()});
+  label();
+  return{first(){if(started)return;started=true;if(on)play()},toggle(){if(!started&&on){this.first();return}set(!on)},flip(){},
+    auto(){if(started||!on)return;try{const p=el.play();if(p&&p.then)p.then(()=>{started=true},()=>{})}catch(e){}}}
 })();
 
 /* ---------- book ---------- */
