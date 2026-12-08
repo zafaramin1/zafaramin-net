@@ -198,12 +198,15 @@ html,body,#book,.leaf,button{touch-action:manipulation}
 .zend .zrow{display:flex;flex-wrap:wrap;gap:.7em;justify-content:center}
 .zend .btn{animation:none;text-decoration:none;display:inline-block}
 .zend .btn.zmain{background:#A8172A;border-color:#A8172A;color:#fff}
+.zend .btn.hc{margin:0 0 .8em;background:#0F6B66;border-color:#0F6B66;color:#fff}
+.zend .btn.hc:disabled{opacity:.6;cursor:default;background:rgba(14,28,58,.55);border-color:#E6C27A;color:#F7E3A1}
 </style>
 </head>
 <body>
 <div id="bookVeil" style="position:fixed;inset:0;z-index:2147482999;background:#0b1633;display:flex;align-items:center;justify-content:center;color:#f3d98b;font:600 18px/1.3 Georgia,serif">Opening the book&hellip;</div>
 <script>window.addEventListener('load',function(){setTimeout(function(){var v=document.getElementById('bookVeil');if(v)v.remove();},600);});setTimeout(function(){var v=document.getElementById('bookVeil');if(v)v.remove();},8000);</script>
 <a id="zBack" href="/books/" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:14px;z-index:2147483000;background:#f5a524;color:#1a1205;font:800 14px/1 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;text-decoration:none;padding:10px 16px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.35)">&larr; Books</a>
+<script src="../payment-links.js"></script>
 <div id="stage">
   <div id="bokeh"></div><div id="flakes"></div>
   <div id="book"></div>
@@ -248,8 +251,11 @@ const pages=[
 ];
 
 
+/* hardcover: the button opens the order page; until a link is set it shows "Hardcover coming soon" */
+const HC_LINK=(typeof HARDCOVER_LINKS!=="undefined"&&/^https:\/\//.test(HARDCOVER_LINKS["dabble-shines"]||""))?HARDCOVER_LINKS["dabble-shines"]:"";
+const HC=HC_LINK?`<a class="btn hc" data-act="link" href="${HC_LINK}">Get the hardcover</a>`:`<button class="btn hc" data-act="link" disabled aria-disabled="true">Hardcover coming soon</button>`;
 const end=`${ph(0,.5,.4,1.2,null,{snow:true})}<div style="position:absolute;inset:0;background:rgba(8,16,40,.8);z-index:2"></div><div class="frame"></div>
-<div class="zend"><span class="orn">&#10022; &#10022; &#10022;</span><h2 class="foil">The End</h2><p class="zc">Inspired by Hans Christian Andersen’s “The Ugly Duckling.”</p><p class="zc last">Text &copy; 2026 Zafar Amin. All rights reserved.</p><div class="zrow"><button class="btn zmain" data-act="restart">Read it again</button><a class="btn" data-act="link" href="/books/">More books</a></div></div>`;
+<div class="zend"><span class="orn">&#10022; &#10022; &#10022;</span><h2 class="foil">The End</h2><p class="zc">Inspired by Hans Christian Andersen’s “The Ugly Duckling.”</p><p class="zc last">Text &copy; 2026 Zafar Amin. All rights reserved.</p>${HC}<div class="zrow"><button class="btn zmain" data-act="restart">Read it again</button><a class="btn" data-act="link" href="/books/">More books</a></div></div>`;
 
 /* bold key words take turns: red, green, red, green… on the story pages */
 pages.forEach(p=>{if(p.text.includes('kick real'))return;let n=0;p.text=p.text.replace(/<b>|<span class="say">/g,m=>{const c=n++%2?'g':'r';return m==='<b>'?`<b class="${c}">`:`<span class="say ${c}">`})});
