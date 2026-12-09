@@ -11,5 +11,6 @@ const HARDCOVER_LINKS = {
   "cinderellas-helpers": "",
   "the-brave-little-tailor": "",
   "the-hare-who-welcomed-the-moon": "",
-  "the-little-house-that-grew": ""
+  "the-little-house-that-grew": "",
+  "mencius-and-the-three-homes": ""
 };
