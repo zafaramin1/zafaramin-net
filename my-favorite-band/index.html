@@ -1,0 +1,393 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Favorite Band: The Velvet Static (sample)</title>
+<meta name="description" content="A sample My Favorite Band page by CandleMe: the band book, artwork, downloads, merch and a shelf of other bands, all sold from one page.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b162a;--night:#070d19;--card:#101c33;--line:rgba(210,173,110,.32);--cream:#ecdfc2;--cream2:#c4b89b;--red:#9e2a2b;--gold:#d2ad6e;--violet:#8d6bd6;--teal:#3fb6a8}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;color:var(--cream2);font:400 15px/1.7 "Libre Baskerville",Georgia,serif;background:var(--night) url(../img/navy-texture.jpg) repeat;background-size:512px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.navy{background:var(--navy) url(../img/navy-texture.jpg) repeat;background-size:512px;color:var(--cream2)}
+header{position:sticky;top:0;z-index:20;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+header .wrap{display:flex;align-items:center;height:64px;gap:34px}
+header b{font:700 16px "Courier Prime",monospace;letter-spacing:.24em;color:var(--cream);margin-right:auto}
+header b a{text-decoration:none}
+.nav{display:flex;gap:34px}header a{font:400 14px "Courier Prime",monospace;letter-spacing:.1em;text-decoration:none;color:var(--cream2)}header a:hover{color:var(--cream)}
+.mono{font-family:"Courier Prime",monospace}
+.sample{background:var(--red);color:#fff;text-align:center;font:700 12px/1.4 "Courier Prime",monospace;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px}
+.label{font:700 13px "Courier Prime",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:"Courier Prime",monospace;color:var(--cream);margin:0}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:8px 0 10px}
+h3{font-size:17px;line-height:1.3}
+section{padding:56px 0 8px;scroll-margin-top:110px}
+.lead{max-width:640px;margin:0 0 26px;color:var(--cream2)}
+.btn{display:inline-block;border:0;cursor:pointer;padding:12px 18px;background:var(--red);color:#fff;text-decoration:none;font:700 13px "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(210,173,110,.5);transition:filter .2s}
+.btn:hover{filter:brightness(1.2)}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px var(--line)}
+.price{font:700 19px "Courier Prime",monospace;color:var(--cream)}
+.price small{font-size:12px;font-weight:400;color:var(--cream2);letter-spacing:.04em}
+.box{background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 10px 26px rgba(0,0,0,.35)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:center;padding:56px 0 20px}
+.candle{position:relative;border-radius:26px;padding:22px 20px 24px;background:radial-gradient(120% 70% at 50% 0%,#24164a 0%,#0d1428 60%,#070d19 100%);box-shadow:inset 0 0 0 1px var(--line),0 24px 50px rgba(0,0,0,.5);text-align:center}
+.candle .crest{width:100%;max-width:300px;display:block;margin:0 auto}
+.candle .bn{font:700 24px "Courier Prime",monospace;letter-spacing:.06em;color:var(--cream);margin:10px 0 2px}
+.candle .tag{font:italic 14px "Libre Baskerville",serif;color:var(--cream2)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.chips a{font:700 11px "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:8px 11px;border-radius:999px;color:var(--cream);box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.03)}
+.chips a:hover{background:rgba(210,173,110,.15)}
+.hero h1{font-size:clamp(32px,4.6vw,56px);line-height:1.06;margin:12px 0 16px}
+.hero p{font-size:17px;color:var(--cream);margin:0 0 22px;max-width:560px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* sticky section bar */
+.bar{position:sticky;top:64px;z-index:15;background:rgba(7,13,25,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;height:46px;align-items:center}
+.bar .wrap::-webkit-scrollbar{display:none}
+.bar a{flex:none;font:700 12px "Courier Prime",monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--cream2)}
+.bar a:hover{color:var(--cream)}
+
+/* book */
+.book{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
+.reader{padding:18px}
+.page{display:none;aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative;background:#f3e8cf;color:#1d2433}
+.page.on{display:block}
+.page .pg{position:absolute;inset:0;padding:22px 22px 40px;display:flex;flex-direction:column}
+.page .k{font:700 11px "Courier Prime",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.page h4{font:700 22px/1.2 "Courier Prime",monospace;margin:6px 0 10px;color:#111a2c}
+.page p{font-size:13.5px;line-height:1.65;margin:0 0 10px}
+.page .num{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:400 12px "Courier Prime",monospace;color:#7b705b}
+.page svg{display:block;width:100%;height:auto;border-radius:3px}
+.polar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.polar div{background:#fff;padding:7px 7px 18px;box-shadow:0 3px 8px rgba(0,0,0,.18);font:400 11px "Courier Prime",monospace;text-align:center}
+.polar div:nth-child(odd){transform:rotate(-2deg)}.polar div:nth-child(even){transform:rotate(2deg)}
+.lyric{font:400 13px/1.8 "Courier Prime",monospace;background:repeating-linear-gradient(#f3e8cf 0 25px,#d9cba9 25px 26px);padding:4px 2px}
+.lyric s{color:#9e2a2b}
+.track{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #c9b993;font:400 13px "Courier Prime",monospace}
+.track .pl{width:30px;height:30px;border-radius:50%;background:#111a2c;color:#f3e8cf;display:grid;place-items:center;font-size:11px;flex:none}
+.track em{margin-left:auto;font-style:normal;color:#7b705b}
+.qa b{font-family:"Courier Prime",monospace;color:#9e2a2b}
+.fanpage{border:2px dashed #b9a77d;border-radius:4px;flex:1;display:grid;place-items:center;text-align:center;padding:16px;font:400 13px/1.6 "Courier Prime",monospace;color:#5d5442}
+.ctrl{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px}
+.dots{display:flex;gap:7px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#3a4358;cursor:pointer}
+.dots button.on{background:var(--gold)}
+.side ul{margin:0 0 20px;padding:0;list-style:none}
+.side li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--cream)}
+.side li span{display:block;font-size:13px;color:var(--cream2)}
+.note{padding:16px 18px;margin:0 0 20px;border-left:3px solid var(--gold);background:rgba(210,173,110,.08);color:var(--cream)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.item{display:flex;flex-direction:column}
+.item .art{aspect-ratio:1;overflow:hidden;background:#0d1428}
+.item .art svg{width:100%;height:100%;display:block}
+.item .in{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.item h3{margin-bottom:4px}
+.item p{margin:0 0 12px;font-size:13px;line-height:1.55}
+.item .buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pay{display:flex;align-items:center;gap:6px;font:700 15px "Courier Prime",monospace;color:var(--cream)}
+.pay input{width:64px;padding:8px;background:#070d19;color:var(--cream);border:1px solid var(--line);font:700 15px "Courier Prime",monospace}
+
+.list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dl{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.dl .ic{width:46px;height:46px;flex:none;border-radius:10px;display:grid;place-items:center;background:#1a2747;color:var(--gold)}
+.dl .ic svg{width:24px;height:24px}
+.dl .t{flex:1;min-width:0}
+.dl .t b{display:block;font:700 15px "Courier Prime",monospace;color:var(--cream)}
+.dl .t span{font-size:13px}
+.dl .r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.dl .btn{padding:9px 12px;font-size:12px}
+
+.shelf .item .art{aspect-ratio:4/5}
+.from{font:700 11px "Courier Prime",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+
+.join{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:28px}
+.join form{display:flex;gap:10px;flex-wrap:wrap}
+.join input[type=email]{flex:1;min-width:0;padding:13px 14px;background:#070d19;color:var(--cream);border:1px solid var(--line);font:400 15px "Courier Prime",monospace}
+.join label{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:10px;width:100%}
+
+.earn{padding:26px 28px;margin:56px 0 0;border-top:3px solid var(--gold)}
+.earn .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:16px}
+.earn .c{padding:16px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+.earn .c b{display:block;font:700 15px "Courier Prime",monospace;color:var(--cream);margin-bottom:8px}
+.split{display:flex;height:26px;border-radius:4px;overflow:hidden;margin:10px 0 8px;font:700 11px "Courier Prime",monospace;color:#fff}
+.split span{display:grid;place-items:center}
+.earn .c p{margin:0;font-size:13px;line-height:1.6}
+.earn .fine{margin:16px 0 0;font-size:13px}
+
+footer{margin-top:64px;padding:24px 0 30px;font:400 13px "Courier Prime",monospace;letter-spacing:.06em}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:40;max-width:calc(100% - 32px);background:var(--cream);color:#111a2c;padding:13px 18px;border-radius:6px;font:700 14px/1.4 "Courier Prime",monospace;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:.25s;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:980px){
+ .hero{grid-template-columns:1fr;gap:28px}.candle{max-width:420px;margin:0 auto;width:100%}
+ .book{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}
+ .earn .cols{grid-template-columns:1fr}.join{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:640px){
+ .wrap{padding:0 16px}header .wrap{gap:18px}.nav{gap:18px}
+ .hero{padding:28px 0 10px}.hero p{font-size:16px}
+ section{padding:44px 0 4px}
+ .grid{gap:14px}.item .in{padding:12px}.item h3{font-size:15px}.item p{font-size:12.5px}
+ .list{grid-template-columns:1fr}
+ .reader{padding:12px}.page .pg{padding:18px 16px 36px}.page h4{font-size:19px}.page p{font-size:13px}
+ .earn{padding:20px 16px}.join{padding:20px 16px}
+ .dl{padding:12px}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="sample">Sample page: The Velvet Static is an invented band. Checkout is not live yet.</div>
+<header class="navy"><div class="wrap"><b><a href="/">ZAFAR AMIN</a></b><nav class="nav"><a href="/">Home</a><a href="/books/">Books</a></nav></div></header>
+
+<main>
+<div class="wrap">
+ <div class="hero">
+  <div class="candle">
+   <svg class="crest" viewBox="0 0 300 220" aria-label="The Velvet Static crest">
+    <defs>
+     <radialGradient id="fl" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff4c9"/><stop offset=".45" stop-color="#f2b44a"/><stop offset="1" stop-color="#b8442a" stop-opacity="0"/></radialGradient>
+     <linearGradient id="wx" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b2a6e"/><stop offset="1" stop-color="#17113a"/></linearGradient>
+    </defs>
+    <circle cx="150" cy="96" r="84" fill="none" stroke="#d2ad6e" stroke-opacity=".35"/>
+    <g stroke="#8d6bd6" stroke-width="3" stroke-linecap="round" opacity=".9">
+     <line x1="28" y1="140" x2="28" y2="128"/><line x1="40" y1="140" x2="40" y2="116"/><line x1="52" y1="140" x2="52" y2="124"/><line x1="64" y1="140" x2="64" y2="104"/><line x1="76" y1="140" x2="76" y2="120"/><line x1="88" y1="140" x2="88" y2="96"/><line x1="100" y1="140" x2="100" y2="112"/>
+     <line x1="200" y1="140" x2="200" y2="112"/><line x1="212" y1="140" x2="212" y2="96"/><line x1="224" y1="140" x2="224" y2="120"/><line x1="236" y1="140" x2="236" y2="104"/><line x1="248" y1="140" x2="248" y2="124"/><line x1="260" y1="140" x2="260" y2="116"/><line x1="272" y1="140" x2="272" y2="128"/>
+    </g>
+    <ellipse cx="150" cy="58" rx="34" ry="52" fill="url(#fl)"/>
+    <path d="M150 20c10 18 22 28 22 46a22 22 0 0 1-44 0c0-18 12-28 22-46z" fill="#ffd77a"/>
+    <path d="M150 44c5 9 10 14 10 22a10 10 0 0 1-20 0c0-8 5-13 10-22z" fill="#fff6d8"/>
+    <rect x="128" y="90" width="44" height="90" rx="6" fill="url(#wx)" stroke="#d2ad6e" stroke-opacity=".6"/>
+    <path d="M136 112 l7 6 -7 6 7 6 -7 6 7 6 -7 6" fill="none" stroke="#d2ad6e" stroke-width="2"/>
+    <path d="M164 112 l-7 6 7 6 -7 6 7 6 -7 6 7 6" fill="none" stroke="#d2ad6e" stroke-width="2"/>
+    <rect x="112" y="180" width="76" height="10" rx="5" fill="#d2ad6e" opacity=".7"/>
+   </svg>
+   <div class="bn">THE VELVET STATIC</div>
+   <div class="tag">Late-night rock from a basement in Ohio</div>
+   <div class="chips"><a href="#book">Band book</a><a href="#art">Artwork</a><a href="#downloads">Downloads</a><a href="#merch">Merch</a><a href="#shelf">More bands</a><a href="#join">Fan list</a></div>
+  </div>
+  <div>
+   <span class="label">My Favorite Band by CandleMe</span>
+   <h1>Everything from the band, in one place on your phone.</h1>
+   <p>The book of the tour, art the band made, songs and demos, merch, and a shelf of other bands we think you will love. Keep it on your home screen and it stays with you.</p>
+   <div class="row"><a class="btn" href="#book">Get the band book, $50</a><a class="btn ghost" href="#join">Join the fan list</a></div>
+  </div>
+ </div>
+</div>
+
+<nav class="bar" aria-label="Sections"><div class="wrap"><a href="#book">Band book</a><a href="#art">Artwork</a><a href="#downloads">Downloads</a><a href="#merch">Merch</a><a href="#shelf">More bands</a><a href="#join">Fan list</a><a href="#earn">For bands</a></div></nav>
+
+<div class="wrap">
+
+<!-- 1. BAND BOOK -->
+<section id="book">
+ <span class="label">1. The band book</span>
+ <h2>The Velvet Static: Turn It Up Tour</h2>
+ <p class="lead">A CandleMe book made by the band. Flip through a few pages below.</p>
+ <div class="book">
+  <div class="reader box">
+   <div class="page on"><div class="pg">
+    <span class="k">Chapter one: the story</span><h4>Four kids and a borrowed van</h4>
+    <svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#1b2140"/><circle cx="250" cy="38" r="20" fill="#f2d48a"/><rect x="0" y="112" width="320" height="38" fill="#0f1428"/><rect x="60" y="74" width="150" height="46" rx="10" fill="#9e2a2b"/><rect x="170" y="60" width="54" height="40" rx="8" fill="#9e2a2b"/><rect x="180" y="66" width="34" height="18" rx="3" fill="#cfe3f2"/><rect x="74" y="82" width="28" height="16" rx="3" fill="#cfe3f2"/><rect x="110" y="82" width="28" height="16" rx="3" fill="#cfe3f2"/><circle cx="96" cy="122" r="12" fill="#222"/><circle cx="190" cy="122" r="12" fill="#222"/><circle cx="96" cy="122" r="5" fill="#888"/><circle cx="190" cy="122" r="5" fill="#888"/></svg>
+    <p style="margin-top:12px">We played our first show for eleven people and a dog. By the end of the tour, the same eleven people were singing every word back to us.</p>
+    <span class="num">page 1</span></div></div>
+   <div class="page"><div class="pg">
+    <span class="k">Photos of the night</span><h4>Cleveland, the night the power went out</h4>
+    <div class="polar">
+     <div><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#2a1d55"/><circle cx="50" cy="20" r="26" fill="#8d6bd6" opacity=".5"/><rect x="40" y="38" width="20" height="34" fill="#111"/><circle cx="50" cy="32" r="8" fill="#111"/></svg>Mic check</div>
+     <div><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#3b1420"/><g fill="#f2b44a"><circle cx="20" cy="60" r="3"/><circle cx="38" cy="54" r="3"/><circle cx="56" cy="62" r="3"/><circle cx="74" cy="52" r="3"/><circle cx="88" cy="60" r="3"/></g><rect x="0" y="66" width="100" height="14" fill="#111"/></svg>Lighters up</div>
+     <div><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#0f2b33"/><path d="M10 70 Q50 10 90 70" fill="none" stroke="#3fb6a8" stroke-width="4"/><circle cx="50" cy="40" r="6" fill="#ecdfc2"/></svg>Crowd surf</div>
+     <div><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#1d1d1d"/><rect x="18" y="20" width="64" height="40" fill="#ecdfc2"/><path d="M26 30h48M26 40h36M26 50h42" stroke="#555" stroke-width="3"/></svg>Setlist, taped</div>
+    </div>
+    <span class="num">page 2</span></div></div>
+   <div class="page"><div class="pg">
+    <span class="k">Songs in progress</span><h4>"Static Heart", first draft</h4>
+    <div class="lyric">Turn the dial past midnight<br>you were the only <s>station</s> signal<br>every song I loved was yours<br><s>and the radio</s> and the room went quiet<br><i>(chorus: still working on it. Dee wants it faster)</i></div>
+    <p style="margin-top:10px">Our singer's notebook, crossed-out lines and all.</p>
+    <span class="num">page 3</span></div></div>
+   <div class="page"><div class="pg">
+    <span class="k">Unreleased songs</span><h4>Only in this book</h4>
+    <div class="track"><span class="pl">&#9654;</span>Basement Tapes No. 4<em>3:12</em></div>
+    <div class="track"><span class="pl">&#9654;</span>Velvet Rope (acoustic)<em>2:48</em></div>
+    <div class="track"><span class="pl">&#9654;</span>Last Van Home<em>4:05</em></div>
+    <div class="track"><span class="pl">&#9654;</span>Static Heart (demo)<em>3:31</em></div>
+    <p style="margin-top:12px">Four songs that are not on any album. They play right inside the book.</p>
+    <span class="num">page 4</span></div></div>
+   <div class="page"><div class="pg qa">
+    <span class="k">Private interview</span><h4>Ten questions, no publicist</h4>
+    <p><b>Q:</b> Worst show ever?</p><p><b>Dee (drums):</b> A wedding. We played our saddest song for the first dance. They loved it, somehow.</p>
+    <p><b>Q:</b> What is next?</p><p><b>Rae (vocals):</b> A real album. And a van with heat.</p>
+    <span class="num">page 5</span></div></div>
+   <div class="page"><div class="pg">
+    <span class="k">Your pages</span><h4>Add your own night</h4>
+    <div class="fanpage">This page is yours.<br>Add your photos from the show, your ticket stub, the song you sang loudest. Your pages stay in your copy of the book.<br><br>+ Add a page</div>
+    <span class="num">page 6</span></div></div>
+   <div class="ctrl"><button class="btn ghost" id="prev" aria-label="Previous page">&larr; Back</button><div class="dots" id="dots"></div><button class="btn ghost" id="next" aria-label="Next page">Next &rarr;</button></div>
+  </div>
+  <div class="side">
+   <ul>
+    <li>The story<span>How the band started and how the tour went, in their words.</span></li>
+    <li>Photos of the night<span>Pictures from the shows that never made it online.</span></li>
+    <li>Songs in progress<span>Lyrics as they were written, crossed-out lines included.</span></li>
+    <li>Unreleased songs<span>Tracks you can only hear inside this book.</span></li>
+    <li>Private interview<span>The band answers fan questions, nothing filtered.</span></li>
+   </ul>
+   <div class="note">Make it yours: fans can add their own pages to their copy, like photos from the show or a ticket stub.</div>
+   <div class="buy" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span class="price">$50 <small>digital book, yours to keep</small></span><button class="btn buy-btn">Buy the book</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2. ARTWORK -->
+<section id="art">
+ <span class="label">2. Artwork</span>
+ <h2>Art the band made</h2>
+ <p class="lead">Drawings, cover sketches and tour posters by the band. Pay what you want, from $5.</p>
+ <div class="grid" id="artGrid"></div>
+</section>
+
+<!-- 3. DOWNLOADS -->
+<section id="downloads">
+ <span class="label">3. Digital downloads</span>
+ <h2>Songs, demos and more</h2>
+ <p class="lead">Download right to your phone. Everything here comes straight from the band.</p>
+ <div class="list" id="dlList"></div>
+</section>
+
+<!-- 4. MERCH -->
+<section id="merch">
+ <span class="label">4. Merch store</span>
+ <h2>Shirts, posters, stickers</h2>
+ <p class="lead">Each piece is made and shipped when you order it, so nothing sits in a warehouse.</p>
+ <div class="grid" id="merchGrid"></div>
+</section>
+
+<!-- 5. MORE BANDS -->
+<section id="shelf" class="shelf">
+ <span class="label">5. More bands</span>
+ <h2>From the shelf: bands we love</h2>
+ <p class="lead">Books and items from other bands on CandleMe, picked by The Velvet Static. Buy them right here.</p>
+ <div class="grid" id="shelfGrid"></div>
+</section>
+
+<!-- 6. FAN LIST -->
+<section id="join">
+ <div class="join box">
+  <div><span class="label">6. Join the fan list</span><h2>Hear it first</h2><p style="margin:0">New songs, show dates and posters, sent by the band. No spam, and you can leave any time.</p></div>
+  <form id="fanForm"><input type="email" required placeholder="you@email.com" aria-label="Email"><button class="btn" type="submit">Join</button>
+   <label><input type="checkbox" required> Yes, send me emails from The Velvet Static.</label></form>
+ </div>
+</section>
+
+<!-- HOW BANDS EARN -->
+<section id="earn">
+ <div class="earn box">
+  <span class="label">For band owners</span>
+  <h2>How bands earn</h2>
+  <p style="margin:0">Your band page costs nothing to set up. You earn on every sale.</p>
+  <div class="cols">
+   <div class="c"><b>Your own sales</b>
+    <div class="split"><span style="flex:50;background:var(--red)">You 50%</span><span style="flex:50;background:#3a4358">CandleMe 50%</span></div>
+    <p>Your book, art, downloads and merch: you keep half of every sale.</p></div>
+   <div class="c"><b>Selling another band's item</b>
+    <div class="split"><span style="flex:20;background:var(--red)">20%</span><span style="flex:40;background:var(--teal)">Maker 40%</span><span style="flex:40;background:#3a4358">CandleMe 40%</span></div>
+    <p>When a fan buys from your shelf, you keep 20%. Sell a $50 book and you get $10, the band that made it gets $20 and CandleMe gets $20.</p></div>
+   <div class="c"><b>Show posters add-on</b>
+    <div class="price" style="margin:6px 0 8px">$5 <small>a month, optional</small></div>
+    <p>Design posters for your shows and email them to your fan list in a few taps.</p></div>
+  </div>
+  <p class="fine">CandleMe pays the card fees, so your share is your share.</p>
+ </div>
+</section>
+
+</div>
+</main>
+
+<footer class="navy"><div class="wrap"><span>Sample page. The Velvet Static and all bands shown are invented.</span><span><a href="/">zafaramin.net</a></span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+ // poster-style art, drawn in SVG
+ function art(kind,a,b,c){
+  var s='<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="'+a+'"/>';
+  if(kind==='sun'){s+='<circle cx="100" cy="110" r="58" fill="'+b+'"/>';for(var i=0;i<6;i++)s+='<rect x="0" y="'+(120+i*12)+'" width="200" height="5" fill="'+a+'"/>';s+='<rect x="0" y="168" width="200" height="32" fill="'+c+'"/>';}
+  if(kind==='waves'){for(var j=0;j<7;j++)s+='<path d="M-10 '+(40+j*22)+' Q50 '+(20+j*22)+' 100 '+(40+j*22)+' T210 '+(40+j*22)+'" fill="none" stroke="'+(j%2?b:c)+'" stroke-width="6"/>';}
+  if(kind==='static'){for(var k=0;k<90;k++){var x=(k*37)%200,y=(k*53)%200;s+='<rect x="'+x+'" y="'+y+'" width="'+(6+k%14)+'" height="3" fill="'+(k%3?b:c)+'" opacity=".8"/>';}s+='<circle cx="100" cy="100" r="34" fill="'+a+'" stroke="'+c+'" stroke-width="4"/>';}
+  if(kind==='moon'){s+='<circle cx="120" cy="80" r="44" fill="'+b+'"/><circle cx="138" cy="70" r="40" fill="'+a+'"/>';for(var m=0;m<14;m++)s+='<circle cx="'+((m*61)%190+5)+'" cy="'+((m*29)%120+10)+'" r="1.8" fill="'+c+'"/>';s+='<path d="M0 170 L40 140 L80 160 L130 120 L200 165 L200 200 L0 200z" fill="'+c+'" opacity=".55"/>';}
+  if(kind==='guitar'){s+='<circle cx="100" cy="100" r="80" fill="none" stroke="'+c+'" stroke-width="2" opacity=".5"/><rect x="94" y="18" width="12" height="96" fill="'+c+'"/><ellipse cx="100" cy="138" rx="42" ry="38" fill="'+b+'"/><ellipse cx="100" cy="112" rx="30" ry="24" fill="'+b+'"/><circle cx="100" cy="132" r="11" fill="'+a+'"/>';}
+  if(kind==='shirt'){s+='<path d="M60 40 L84 30 Q100 44 116 30 L140 40 L168 66 L148 84 L136 74 L136 172 L64 172 L64 74 L52 84 L32 66z" fill="'+b+'"/><circle cx="100" cy="104" r="20" fill="'+c+'"/><path d="M100 88c4 8 8 11 8 16a8 8 0 0 1-16 0c0-5 4-8 8-16z" fill="'+a+'"/>';}
+  if(kind==='poster'){s+='<rect x="40" y="22" width="120" height="156" fill="'+b+'"/><circle cx="100" cy="80" r="30" fill="'+c+'"/><rect x="56" y="126" width="88" height="8" fill="'+a+'"/><rect x="66" y="142" width="68" height="6" fill="'+a+'" opacity=".6"/>';}
+  if(kind==='sticker'){s+='<circle cx="78" cy="88" r="44" fill="'+b+'" stroke="#fff" stroke-width="6"/><rect x="100" y="104" width="70" height="56" rx="12" fill="'+c+'" stroke="#fff" stroke-width="6" transform="rotate(10 135 132)"/><path d="M78 62c7 13 14 18 14 28a14 14 0 0 1-28 0c0-10 7-15 14-28z" fill="'+a+'"/>';}
+  if(kind==='book'){s+='<rect x="38" y="22" width="124" height="160" rx="4" fill="'+b+'"/><rect x="38" y="22" width="12" height="160" fill="'+c+'" opacity=".6"/><circle cx="106" cy="86" r="28" fill="'+c+'"/><rect x="66" y="134" width="80" height="8" fill="'+a+'"/><rect x="76" y="150" width="60" height="5" fill="'+a+'" opacity=".6"/>';}
+  return s+'</svg>';
+ }
+ function card(o,payWhat){
+  var buy=payWhat?'<span class="pay">$<input type="number" min="5" step="1" value="'+o.p+'" aria-label="Your price for '+o.t+'"></span>':'<span class="price">$'+o.p+(o.u?' <small>'+o.u+'</small>':'')+'</span>';
+  return '<article class="item box"><div class="art">'+art.apply(null,o.a)+'</div><div class="in">'+(o.f?'<span class="from">'+o.f+'</span>':'')+'<h3>'+o.t+'</h3><p>'+o.d+'</p><div class="buy">'+buy+'<button class="btn buy-btn">'+(o.b||'Buy')+'</button></div></div></article>';
+ }
+ var artItems=[
+  {t:'Basement Sun',d:'Cover sketch for the first EP, signed.',p:5,a:['sun','#1b1238','#f2b44a','#9e2a2b']},
+  {t:'Night Drive',d:'Ink drawing from the back seat of the van.',p:12,a:['moon','#0d1a2e','#ecdfc2','#8d6bd6']},
+  {t:'Static No. 7',d:'Tour poster art, numbered print.',p:25,a:['static','#111','#8d6bd6','#d2ad6e']},
+  {t:'Low Tide',d:'Original painting by Rae, one of a kind.',p:40,a:['waves','#0f2b33','#3fb6a8','#ecdfc2']}
+ ];
+ var merch=[
+  {t:'Flame Logo Shirt',d:'Soft black cotton, sizes S to 3XL.',p:28,a:['shirt','#141b2e','#ecdfc2','#9e2a2b']},
+  {t:'Tour Poster',d:'18 x 24 in, printed on heavy matte paper.',p:20,a:['poster','#0d1a2e','#d2ad6e','#9e2a2b']},
+  {t:'Sticker Pack',d:'Five vinyl stickers for your case or laptop.',p:8,a:['sticker','#1b1238','#8d6bd6','#3fb6a8']},
+  {t:'Velvet Hoodie',d:'Heavyweight hoodie with the crest on the back.',p:55,a:['shirt','#2a1d55','#8d6bd6','#f2b44a']}
+ ];
+ var shelf=[
+  {f:'Juniper Avenue',t:'Porch Light Sessions',d:'The book of their first summer tour.',p:50,b:'Buy book',a:['book','#13213a','#3fb6a8','#ecdfc2']},
+  {f:'The Paper Moths',t:'Moth Wing Poster',d:'Screen print from their winter show.',p:22,a:['poster','#2b1422','#f2b44a','#8d6bd6']},
+  {f:'Low Hum Choir',t:'Choir Loft Diaries',d:'Stories, photos and two unreleased songs.',p:50,b:'Buy book',a:['book','#1d1d1d','#d2ad6e','#9e2a2b']},
+  {f:'Saint Ember',t:'Ember Stems Pack',d:'Stems from their single, ready to remix.',p:15,a:['guitar','#2a1012','#9e2a2b','#ecdfc2']}
+ ];
+ document.getElementById('artGrid').innerHTML=artItems.map(function(o){return card(o,true)}).join('');
+ document.getElementById('merchGrid').innerHTML=merch.map(function(o){return card(o)}).join('');
+ document.getElementById('shelfGrid').innerHTML=shelf.map(function(o){return card(o)}).join('');
+
+ var I={note:'<path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/>',
+  phone:'<rect x="6" y="2" width="12" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/>',
+  list:'<path d="M5 5h14M5 10h14M5 15h10M5 20h7" stroke="currentColor" stroke-width="2"/>',
+  cam:'<rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7l2-3h4l2 3" fill="none" stroke="currentColor" stroke-width="2"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 21h4" stroke="currentColor" stroke-width="2"/>',
+  wave:'<path d="M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+ var dls=[
+  ['note','Songs and demos','The EP plus six rough demos, MP3 and WAV',9],
+  ['phone','Phone wallpapers','Ten wallpapers drawn by the band',3],
+  ['list','Signed setlists','Real setlists from the tour, signed and scanned',6],
+  ['cam','Backstage photo pack','40 photos from behind the stage',7],
+  ['bell','Ringtones','Five riffs cut to ringtone length',2],
+  ['wave','Stems and loops','The band\u2019s own tracks, split for your remix',15]
+ ];
+ document.getElementById('dlList').innerHTML=dls.map(function(d){return '<div class="dl box"><span class="ic"><svg viewBox="0 0 24 24">'+I[d[0]]+'</svg></span><span class="t"><b>'+d[1]+'</b><span>'+d[2]+'</span></span><span class="r"><span class="price">$'+d[3]+'</span><button class="btn buy-btn">Download</button></span></div>'}).join('');
+
+ // book reader
+ var pages=[].slice.call(document.querySelectorAll('.page')),cur=0,dots=document.getElementById('dots');
+ pages.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Page '+(i+1));b.onclick=function(){go(i)};dots.appendChild(b)});
+ function go(i){cur=(i+pages.length)%pages.length;pages.forEach(function(p,j){p.classList.toggle('on',j===cur)});[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===cur)})}
+ document.getElementById('prev').onclick=function(){go(cur-1)};document.getElementById('next').onclick=function(){go(cur+1)};
+ var sx=null,r=document.querySelector('.reader');
+ r.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+ r.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));sx=null});
+ go(0);
+
+ // demo toast
+ var t=document.getElementById('toast'),tm;
+ function toast(m){t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},2600)}
+ document.addEventListener('click',function(e){if(e.target.closest('.buy-btn')){e.preventDefault();toast('Sample: checkout is not live yet.')}});
+ document.addEventListener('change',function(e){if(e.target.matches('.pay input')&&+e.target.value<5){e.target.value=5;toast('The lowest price is $5.')}});
+ document.getElementById('fanForm').addEventListener('submit',function(e){e.preventDefault();toast('Sample: the fan list is not live yet.');});
+})();
+</script>
+</body></html>
